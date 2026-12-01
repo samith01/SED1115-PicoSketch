@@ -23,19 +23,20 @@ penIsDown = False #state when program starts. Also, when button is not pressed
 
 def button_pressed(button):
     global penIsDown
-    if wristPostionButton.value() and penIsDown == False : #Lowering Servo angle arm #empty means zerio, 0, which is true
-        penIsDown = True
+    if wristPostionButton.value() and penIsDown == False : #Lowering wrist Servo angle to PEN_DOWN_ANGLE #(),value is true  
+        penIsDown = True #changes state to true after button pressed
                  
-        while wristPostionButton.value(): #blank brackets mean value of 0 (False), occurs when button is released
-            pass # don't want anything else to happen so tell program to move on
+        while wristPostionButton.value(): #value of 0 (False), occurs when button is released
+            pass #nothing to happen after button is released during pressed, tell program to move on
             
-    if wristPostionButton.value() and penIsDown == True : #when swtich value is 0 (false) and state value are True angle of Servo arm will raise
-        penIsDown = False #opposite of pre
+    if wristPostionButton.value() and penIsDown == True : #Raising wrist servo angle to PEN_UP_ANGLE 
+            #when swtich value is 0 (false) and state True, wrist servo arm will raise
+        penIsDown = False #state changed to opposite state of previous after button is pressed 
         
         while wristPostionButton.value(): #value of 0 (False), occurs when button is released
-            pass # nothing else required
+            pass #no further action required after button release 
     
-    pass #allows to exit from this section & move onto next part of code
+    pass #allows to exit function move onto next part of code & loop back again when button is pressed again
 
 
 
@@ -57,10 +58,10 @@ def set_pen(servos, pen_down):
     Outputs: None.
     Operation: moves the pen servo to PEN_DOWN_ANGLE or PEN_UP_ANGLE.
     """
-    if pen_down:
-        servos["pen"].duty_u16(translate(PEN_DOWN_ANGLE))
-    else:
-        servos["pen"].duty_u16(translate(PEN_UP_ANGLE))
+    if pen_down: #pen is at position of down angle
+        servos["pen"].duty_u16(translate(PEN_DOWN_ANGLE)) # translates and moves wrist servo to down angle 
+    else: #pen is not at position down angle (is at up angle)
+        servos["pen"].duty_u16(translate(PEN_UP_ANGLE)) # translates and moves wrist servo to up angle 
 
 
 def park_arm(servos):
