@@ -2,7 +2,7 @@
     knob_reader.py - reads the two knobs and the pen button.
 """
 
-from machine import PWM, Pin,  ADC
+from machine import PWM, Pin, ADC
 import time
 from servo_translator import translate #for translating the servo angle into PWM value servo will accepted
 
@@ -20,21 +20,20 @@ from servo_translator import translate #for translating the servo angle into PWM
 # y_knob = ADC(Pin(27)) 
 
 
-#Maps the ADC values into the desired range of 0.0 to 1.0 (floats) and clamps & restricts anything outside of it
-#works in tandom with knob() function
+#Maps the ADC values into the desired range of 0.0 to 1.0 (floats) and clamps & restricts anything outside of range (out
 def map_adc_clamped(value, in_min, in_max, out_min, out_max):
     mapped = (value - in_min) * (out_max - out_min) / (in_max - in_min) + out_min #how the mapped values in range are determined
     low, high = min(out_min, out_max), max(out_min, out_max) #to determine if mapped values are outside of range
     return max(low, min(high, mapped)) #returns within the acceptable range
 
-#have to do reading and mapping for each knob pin
-def knob(pot_pin,name):
-    # print("test 2")
-    # #read ADC values directly from the knob Pin's
-    raw_knob_value = pot_pin.read_u16() 
+#Reading raw value from X and Y knobs and mapping value into range (0.0-1.0)
+def knob(pot_pin,name): #pot pin accounts for both the the X and Y knobs
+    #Reads ADC values directly from the knob Pin's
+    raw_knob_value = pot_pin.read_u16() #
     
-    # #maps and clamps those raw values into the range
-    values_mapped = map_adc_clamped(raw_knob_value, 320, 65535, 0.0, 1.0)
+    # maps and clamps those raw values into the range
+    values_mapped = map_adc_clamped(raw_knob_value, 320, 65535, 0.0, 1.0) #Calling clamped function with inputted values to run
+        #Reads raw values who's range btw 320-65535 (input) and returns those inputted values as number btw 0.0-1.0
 
     print(f"{name} knob value: {values_mapped}") #prints out mapped values the range as they change
     return values_mapped
