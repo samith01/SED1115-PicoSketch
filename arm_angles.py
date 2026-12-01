@@ -2,7 +2,7 @@
 arm_angles.py - turns a knob position into shoulder and elbow servo
 angles so the pen moves in straight X and Y lines.
 No hardware code, so it can be tested on a laptop.
-Owner: Ryan Hannum Horne
+Owner: Samith Fernando
 """
 from math import atan2, acos, cos, sin, sqrt, radians, degrees
 from jig_settings import *
@@ -10,7 +10,7 @@ from jig_settings import *
 
 def pen_xy(pose):
     """
-    Owner: Ryan Hannum Horne
+    Owner: Samith Fernando
     Inputs:  pose (tuple) - (shoulder, elbow) servo angles in degrees.
     Outputs: (x, y) tuple - pen position in mm, measured from the shoulder.
     Operation: forward kinematics. beta = ELBOW_ZERO - elbow, then
