@@ -57,10 +57,10 @@ def set_pen(servos, pen_down):
     Outputs: None.
     Operation: moves the pen servo to PEN_DOWN_ANGLE or PEN_UP_ANGLE.
     """
-    if pen_down:
-        servos["pen"].duty_u16(translate(PEN_DOWN_ANGLE))
-    else:
-        servos["pen"].duty_u16(translate(PEN_UP_ANGLE))
+    if pen_down: #pen is at position of down angle
+        servos["pen"].duty_u16(translate(PEN_DOWN_ANGLE)) # translates and moves wrist servo to down angle 
+    else: #pen is not at position down angle (is at up angle)
+        servos["pen"].duty_u16(translate(PEN_UP_ANGLE)) # translates and moves wrist servo to up angle 
 
 
 def park_arm(servos):
