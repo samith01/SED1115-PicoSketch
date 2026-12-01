@@ -32,7 +32,8 @@ HOME_POSE = (20, 30)    # pen at (0, 0), also where the arm parks
 X_MAX_POSE = (140, 30)  # pen at the far end of X
 Y_MAX_POSE = (90, 85)   # pen at the far end of Y
 
-# elbow servo angle -> bend between the arms: bend = ELBOW_ZERO - elbow
+# elbow servo angle -> angle beta between the arm segments:
+# beta = ELBOW_ZERO - elbow_servo_angle
 # worked out from the 3 poses above so the X and Y lines come out square
 ELBOW_ZERO = 184
 
