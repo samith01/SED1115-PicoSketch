@@ -26,14 +26,14 @@ def button_pressed(button):
     if wristPostionButton.value() and penIsDown == False : #Lowering wrist Servo angle to PEN_DOWN_ANGLE #(),value is true  
         penIsDown = True #changes state to true after button pressed
                  
-        while wristPostionButton.value(): #value of 0 (False), occurs when button is released
+        while wristPostionButton.value(): #value of 1 (True), occurs when button is released
             pass #nothing to happen after button is released during pressed, tell program to move on
             
     if wristPostionButton.value() and penIsDown == True : #Raising wrist servo angle to PEN_UP_ANGLE 
-            #when swtich value is 0 (false) and state True, wrist servo arm will raise
+            #when swtich value is 1 (True) and state True, wrist servo arm will raise
         penIsDown = False #state changed to opposite state of previous after button is pressed 
         
-        while wristPostionButton.value(): #value of 0 (False), occurs when button is released
+        while wristPostionButton.value(): #value of 1 (True), occurs when button is released
             pass #no further action required after button release 
     
     pass #allows to exit function move onto next part of code & loop back again when button is pressed again
