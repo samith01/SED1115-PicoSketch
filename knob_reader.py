@@ -15,11 +15,6 @@ from servo_translator import translate #for translating the servo angle into PWM
                clamped so it never goes below 0 or above 1.
 """
 
-#knob Pin's that corresponds to the control of movement in x & y direction for shoulder and elbow servos, respectively
-# x_knob = ADC(Pin(26)) 
-# y_knob = ADC(Pin(27)) 
-
-
 #Maps the ADC values into the desired range of 0.0 to 1.0 (floats) and clamps & restricts anything outside of range (out
 def map_adc_clamped(value, in_min, in_max, out_min, out_max):
     mapped = (value - in_min) * (out_max - out_min) / (in_max - in_min) + out_min #how the mapped values in range are determined
